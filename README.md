@@ -7,7 +7,7 @@ athletes log what they completed, and a dashboard shows each athlete's progress 
 
 **Live:** https://training-log-ashy.vercel.app
 
-**Try it** with the demo accounts (password `demo-password` for all):
+**Try it:** click **Try as a coach** or **Try as an athlete** on the home page, or sign in with a demo account (password `demo-password` for all):
 
 - Coach: `coach@example.com`: open **Athlete progress** to see the dashboard
 - Athletes: `maya@example.com`, `leo@example.com`, `sam@example.com`
