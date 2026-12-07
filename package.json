@@ -16,7 +16,8 @@
     "db:test:up": "docker compose up -d --wait",
     "db:test:down": "docker compose down",
     "test": "vitest run",
-    "test:integration": "vitest run --config vitest.integration.config.mts"
+    "test:integration": "vitest run --config vitest.integration.config.mts",
+    "db:seed:demo": "node scripts/seed-demo.mjs"
   },
   "dependencies": {
     "better-auth": "^1.7.7",
