@@ -5,7 +5,14 @@
 A full-stack TypeScript app for coaches and athletes. Coaches create workouts and assign them,
 athletes log what they completed, and a dashboard shows each athlete's progress over time.
 
-**Live:** https://training-log-ashy.vercel.app (sign up as a coach or an athlete)
+**Live:** https://training-log-ashy.vercel.app
+
+**Try it** with the demo accounts (password `demo-password` for all):
+
+- Coach: `coach@example.com`: open **Athlete progress** to see the dashboard
+- Athletes: `maya@example.com`, `leo@example.com`, `sam@example.com`
+
+Demo data is reset with `npm run db:seed:demo`. You can also sign up with your own account.
 
 <img src="docs/dashboard.png" alt="Coach view of an athlete: done, to do and overdue counts, a weekly completions chart, and recent logs" width="480">
 
@@ -110,6 +117,7 @@ npm run dev            # http://localhost:3000
 | `npm run test:integration` | Migrate the test database, then run integration tests |
 | `npm run db:generate`      | Generate a SQL migration from `src/db/schema.ts`      |
 | `npm run db:migrate`       | Apply pending migrations                              |
+| `npm run db:seed:demo`     | Recreate the demo accounts and their data             |
 
 ## Known limitations
 
@@ -117,10 +125,9 @@ npm run dev            # http://localhost:3000
 - Workouts are free text rather than structured exercises, and logs can't be edited.
 - "Overdue" compares dates in UTC, so it can flip a few hours early or late for some time zones.
 
-## What I'd do next
+## Next Up
 
 - An end-to-end Playwright test of the main flow (sign up, assign, log, see it on the dashboard)
-- Demo accounts with seeded data, so reviewers don't start from an empty app
 - Delete each PR's Neon preview branch automatically when the PR closes
 - Set `BETTER_AUTH_URL` in production instead of deriving the site URL from each request
 - Coach–athlete teams, and structured exercises with progress per exercise
