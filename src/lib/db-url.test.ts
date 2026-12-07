@@ -17,4 +17,9 @@ describe("withVerifyFull", () => {
       "postgres://postgres:postgres@localhost:5433/training_log_test";
     expect(withVerifyFull(local)).toBe(local);
   });
+
+  // CI's Build job has no database: the URL is unset at build time.
+  it("passes an unset URL through", () => {
+    expect(withVerifyFull(undefined)).toBeUndefined();
+  });
 });

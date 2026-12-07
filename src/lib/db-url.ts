@@ -4,6 +4,8 @@
 // keeps today's behavior and silences the warning. The URLs come from the
 // Neon integration (new ones for every preview), so we fix them here rather
 // than editing env vars. A plain string replace leaves the rest untouched.
-export function withVerifyFull(url: string) {
-  return url.replace(/([?&])sslmode=require(?=&|$)/, "$1sslmode=verify-full");
+// An unset URL passes through: CI builds without a database, and pg only
+// needs the URL at the first query.
+export function withVerifyFull(url: string | undefined) {
+  return url?.replace(/([?&])sslmode=require(?=&|$)/, "$1sslmode=verify-full");
 }

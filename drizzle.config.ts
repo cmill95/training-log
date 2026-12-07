@@ -11,6 +11,6 @@ export default defineConfig({
   out: "./drizzle",
   dbCredentials: {
     // Direct (unpooled) connection: migrations shouldn't go through the pooler.
-    url: withVerifyFull(process.env.DATABASE_URL_UNPOOLED!),
+    url: withVerifyFull(process.env.DATABASE_URL_UNPOOLED)!,
   },
 });
