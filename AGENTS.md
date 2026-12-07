@@ -64,3 +64,6 @@ a dashboard shows athlete progress. Learning project: explain non-obvious choice
 - `typecheck` runs `next typegen` first: route types (`LayoutProps`, `PageProps`)
   live in `.next/types/` and don't exist in a fresh clone otherwise
 - Next 16 renamed `<Image priority>` to `preload`
+- Vercel builds run `db:migrate` before `next build` (`vercel.json`), so a merged
+  migration reaches production (and each preview's Neon branch) on deploy. CI's
+  Build job has no database and runs plain `npm run build`
