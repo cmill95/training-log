@@ -14,6 +14,8 @@ import pg from "pg";
 
 nextEnv.loadEnvConfig(process.cwd());
 
+// The landing page signs in as the coach and Maya (signInAsDemo in
+// src/app/(auth)/actions.ts): keep their emails and the password in sync.
 const PASSWORD = "demo-password";
 const COACH = { name: "Coach Rivera", email: "coach@example.com" };
 // `every`: days between workouts; `skip`: every nth past one is left undone.

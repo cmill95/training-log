@@ -74,6 +74,31 @@ export async function signIn(
   redirect("/");
 }
 
+// The accounts scripts/seed-demo.mjs creates; keep the two in sync. The
+// password is public (it's in the README), so it's fine in source code.
+const demoAccounts = {
+  coach: { email: "coach@example.com", home: "/coach/athletes" },
+  athlete: { email: "maya@example.com", home: "/athlete" },
+};
+
+// The landing page's "Try as a coach / athlete" buttons. The role arrives
+// from the client like any input, so Zod checks it.
+export async function signInAsDemo(role: unknown) {
+  const demo = demoAccounts[z.enum(roleEnum.enumValues).parse(role)];
+  try {
+    await auth.api.signInEmail({
+      body: { email: demo.email, password: "demo-password" },
+      headers: await headers(),
+    });
+  } catch (error) {
+    if (error instanceof APIError) {
+      throw new Error("Demo accounts not found: run npm run db:seed:demo");
+    }
+    throw error;
+  }
+  redirect(demo.home);
+}
+
 export async function signOut() {
   await auth.api.signOut({ headers: await headers() });
   redirect("/sign-in");
